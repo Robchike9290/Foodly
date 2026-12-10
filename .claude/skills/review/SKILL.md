@@ -80,6 +80,22 @@ Outcomes:
 Never re-push without `FOODLY_REVIEW_OK=1` after a gate denial, and never set that token without an
 explicit user approval in this conversation.
 
+## Step 3 — Open the pull request (required after the push)
+
+Once the push checks pass or are bypassed and the push lands, open a PR for the pushed branch. This
+format is the standard for every Foodly PR.
+
+- Title: `TICKETNN: <short summary>` — take the ticket number from the branch name (branch
+  `TICKET01-...` → `TICKET01`).
+- Base `main`, head the pushed branch.
+- Body sections, in this order:
+  1. **Description of Changes** — what the PR changes and why.
+  2. **Testing Performed** — what was actually run or verified, including this checklist's results
+     and every bypassed check ID with its one-line reason.
+  3. **Related Ticket** — the ticket ID from the branch name and a link to the Trello board so the
+     work can be found there: https://trello.com/b/bsuoPN4V/foodly
+- End the PR description with: 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
 ## Notes
 
 - The gate matches `git push` only. `git commit`, `gh pr create`, and other commands are unaffected.
